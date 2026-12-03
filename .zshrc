@@ -55,6 +55,8 @@ bindkey -e
 # This generates completions based on running `run-everywhere --help`!
 compdef _gnu_generic run-everywhere
 compdef _gnu_generic wrap-command
+# Use ssh completion for assh.
+compdef assh=ssh
 
 ### Configuration from reading zshoptions(1).
 # Configure cd.
