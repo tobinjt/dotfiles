@@ -14,11 +14,7 @@
     "ul_single": 1
   },
   // Accept long lines.
-  "MD013": {
-    "line_length": 1000,
-    // Sometimes long commands or paths can't be split.
-    "code_blocks": false
-  },
+  "MD013": false,
   "MD033": {
     "allowed_elements": ["br"]
   }
