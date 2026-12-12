@@ -142,7 +142,7 @@ tmp
 
 # Include from excluded directories
 # keep-sorted start
-!.gemini/config/skills
 !.gemini/GEMINI.md
-!.gemini/antigravity-cli
+!.gemini/antigravity-cli/settings.json
+!.gemini/config/skills
 # keep-sorted end
