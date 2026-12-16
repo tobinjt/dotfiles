@@ -101,7 +101,7 @@ __pycache__
 .cargo/.package-cache
 .cargo/.package-cache-mutate
 .cargo/advisory-db
-.cargo/advisory-db..lock
+.cargo/advisory-db.lock
 .cargo/binstall
 .cargo/credentials.toml
 .cargo/env
