@@ -10,13 +10,16 @@ config.window_decorations = 'INTEGRATED_BUTTONS|RESIZE'
 -- There was also a lot of searching and browsing and testing.
 local fonts = {
   -- keep-sorted start
-  ['Cousine'] = 13,
-  ['Fira Code'] = 13,
-  ['Hack'] = 13,
-  ['Inconsolata'] = 14,
-  ['Monaspace Argon'] = 13, -- Lighter than other Monaspace fonts.
-  ['Red Hat Mono'] = 13,
-  ['Source Code Pro'] = 13,
+  -- 52 lines in Neovim.
+  ['Atkinson Hyperlegible Mono'] = { size = 12, features = { 'zero' } },
+  -- 55 lines in Neovim.
+  ['Cascadia Code'] = { size = 12.5, features = { 'calt', 'zero' } },
+  -- 55 lines in Neovim.
+  ['Inconsolata'] = { size = 14 },
+  -- 48 lines in Neovim.
+  ['Iosevka'] = { size = 13.5, features = { 'calt' } },
+  -- 50 lines in Neovim.
+  ['Ioskeley Mono'] = { size = 13, features = { 'calt' } },
   -- keep-sorted end
 }
 
@@ -24,9 +27,35 @@ local font_keys = {}
 for k in pairs(fonts) do
   table.insert(font_keys, k)
 end
-local chosen_font = font_keys[math.random(#font_keys)]
-config.font = wezterm.font(chosen_font)
-config.font_size = fonts[chosen_font]
+
+local function apply_font(target, index)
+  local name = font_keys[index]
+  local cfg = fonts[name]
+  target.font = wezterm.font({
+    family = name,
+    harfbuzz_features = cfg.features,
+  })
+  target.font_size = cfg.size
+end
+
+-- Cycle to the next font in the sorted list for the current window.
+wezterm.on('cycle-font', function(window)
+  local current = window:effective_config().font.font[1].family
+  local next_index = 1
+  for i, name in ipairs(font_keys) do
+    if name == current then
+      next_index = (i % #font_keys) + 1
+      break
+    end
+  end
+
+  local overrides = window:get_config_overrides() or {}
+  apply_font(overrides, next_index)
+  window:set_config_overrides(overrides)
+end)
+
+apply_font(config, math.random(#font_keys))
+
 -- Change rows and columns rather than changing window size when changing font
 -- size.
 config.adjust_window_size_when_changing_font_size = false
@@ -112,6 +141,13 @@ config.keys = {
     key = 'RightArrow',
     mods = 'CMD',
     action = wezterm.action.ActivateTabRelative(1),
+  },
+
+  {
+    -- CMD-Shift-F cycles through the configured fonts.
+    key = 'F',
+    mods = 'CMD|SHIFT',
+    action = wezterm.action.EmitEvent('cycle-font'),
   },
 
 }
