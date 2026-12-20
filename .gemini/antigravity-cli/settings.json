@@ -1,6 +1,6 @@
 {
   "colorScheme": "solarized dark",
-  "model": "Gemini 4 Neon (XHigh)",
+  "model": "Gemini Neon (High)",
   "permissions": {
     "allow": [
       "command(./.github/dependabot.yml)",
