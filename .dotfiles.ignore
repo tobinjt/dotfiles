@@ -23,6 +23,9 @@
 .pre-commit-config.yaml
 # keep-sorted end
 
+# Tests that don't need to be linked into $HOME.
+.wezterm_spec.lua
+
 # Various history files.
 # keep-sorted start
 .bash_history

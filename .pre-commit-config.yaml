@@ -194,4 +194,10 @@ repos:
         language: system
         entry: ./.config/nvim/lua/johntobin/tools_test.sh
         files: .config/nvim/lua/johntobin/tools*
+      - id: wezterm-test
+        name: Run tests for .wezterm.lua
+        language: system
+        entry: run-if-exists busted .wezterm_spec.lua
+        pass_filenames: false
+        files: ^\.wezterm(\.lua|_spec\.lua)$
       # keep-sorted end
