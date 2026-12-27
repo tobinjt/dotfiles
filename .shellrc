@@ -17,8 +17,6 @@ path_additions=(
   "/bin" "/usr/bin" "/usr/local/bin"
   # Homebrew's Apple silicon directory.
   "/opt/homebrew/bin" "/opt/homebrew/sbin"
-  # Node modules.
-  "${HOME}/tmp/bin/node_modules/bin"
   # Golang.
   "${GOPATH}/bin"
   # Rust.
